@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { X, Sparkles, CheckCircle2, Download, Send, Phone, Mail, User, BookOpen, GraduationCap } from 'lucide-react';
 import { useModals } from '../context/ModalContext';
-import confetti from 'canvas-confetti';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export const AdmissionModal = () => {
@@ -17,27 +16,12 @@ export const AdmissionModal = () => {
     message: ''
   });
 
-  const triggerCelebration = () => {
-    try {
-      confetti({
-        particleCount: 80,
-        spread: 70,
-        origin: { y: 0.6 },
-        colors: ['#2563EB', '#FF6B00', '#BE123C', '#F59E0B']
-      });
-    } catch (e) {
-      console.log('Confetti effect triggered');
-    }
-  };
-
   const handleSubmit = (e) => {
     e.preventDefault();
     setSubmitted(true);
-    triggerCelebration();
   };
 
   const handleDownloadProspectus = () => {
-    triggerCelebration();
     alert('Thank you! ISDC Official Admissions Prospectus 2026-27 is downloading...');
   };
 
@@ -50,12 +34,12 @@ export const AdmissionModal = () => {
           initial={{ opacity: 0, scale: 0.93, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.93, y: 20 }}
-          transition={{ duration: 0.22 }}
-          className="w-full max-w-xl bg-white dark:bg-[#0F172A] rounded-3xl shadow-2xl border border-blue-200 dark:border-blue-900 overflow-hidden relative"
+          transition={{ duration: 0.2 }}
+          className="w-full max-w-xl bg-white dark:bg-[#0F274A] rounded-3xl shadow-2xl border border-blue-200 dark:border-blue-800 overflow-hidden relative"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Modal Header */}
-          <div className="bg-gradient-to-r from-[#1E40AF] via-[#2563EB] to-[#EA580C] text-white p-6 relative">
+          <div className="bg-[#1E40AF] text-white p-6 relative">
             <button
               onClick={closeAdmission}
               className="absolute top-4 right-4 text-white/80 hover:text-white p-1.5 rounded-full bg-black/20 hover:bg-black/40 transition cursor-pointer"
@@ -63,23 +47,23 @@ export const AdmissionModal = () => {
             >
               <X size={18} />
             </button>
-            <div className="flex items-center gap-2 text-yellow-300 text-xs font-black uppercase tracking-wider mb-1">
-              <Sparkles size={15} /> Admissions Desk 2026-27
+            <div className="flex items-center gap-2 text-blue-200 text-xs font-bold uppercase tracking-wider mb-1">
+              <Sparkles size={14} /> Admissions Desk 2026-27
             </div>
-            <h2 className="text-xl sm:text-2xl font-black font-serif text-white">
+            <h2 className="text-xl sm:text-2xl font-bold font-serif text-white">
               Iswar Saran Degree College
             </h2>
-            <p className="text-xs text-blue-100 mt-1 font-medium">
-              University of Allahabad • CUET-UG, LFAT Law, PGAT & CRET Ph.D.
+            <p className="text-xs text-blue-100 mt-1">
+              Constituent College • University of Allahabad
             </p>
 
             {/* Toggle Tabs */}
             <div className="flex items-center gap-2 mt-4">
               <button
                 onClick={() => { setActiveTab('inquiry'); setSubmitted(false); }}
-                className={`px-4 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${
+                className={`px-4 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                   activeTab === 'inquiry'
-                    ? 'bg-white text-[#1E40AF] shadow-md'
+                    ? 'bg-white text-[#1E40AF] shadow-xs'
                     : 'bg-white/20 text-white hover:bg-white/30'
                 }`}
               >
@@ -87,9 +71,9 @@ export const AdmissionModal = () => {
               </button>
               <button
                 onClick={() => { setActiveTab('prospectus'); setSubmitted(false); }}
-                className={`px-4 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${
+                className={`px-4 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                   activeTab === 'prospectus'
-                    ? 'bg-white text-[#1E40AF] shadow-md'
+                    ? 'bg-white text-[#1E40AF] shadow-xs'
                     : 'bg-white/20 text-white hover:bg-white/30'
                 }`}
               >
@@ -102,21 +86,21 @@ export const AdmissionModal = () => {
           <div className="p-6">
             {submitted ? (
               <div className="text-center py-8 space-y-4">
-                <div className="w-16 h-16 bg-emerald-100 dark:bg-emerald-950/80 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-md">
-                  <CheckCircle2 size={36} />
+                <div className="w-14 h-14 bg-blue-50 dark:bg-blue-900/60 text-[#1E40AF] dark:text-blue-300 rounded-full flex items-center justify-center mx-auto shadow-sm">
+                  <CheckCircle2 size={32} />
                 </div>
                 <h3 className="text-xl font-bold font-serif text-slate-900 dark:text-white">
                   Application Logged Successfully!
                 </h3>
-                <p className="text-xs text-slate-600 dark:text-slate-300 max-w-sm mx-auto font-medium">
-                  Thank you, <strong className="text-slate-900 dark:text-white">{formData.name}</strong>. Our admissions counselor will contact you at <strong className="text-[#2563EB]">{formData.phone}</strong> regarding <strong className="text-[#EA580C]">{formData.course}</strong> counseling.
+                <p className="text-xs text-slate-600 dark:text-slate-300 max-w-sm mx-auto">
+                  Thank you, <strong className="text-slate-900 dark:text-white">{formData.name}</strong>. Our admissions counseling desk will reach you regarding <strong className="text-[#1E40AF]">{formData.course}</strong> counseling.
                 </p>
                 <div className="pt-2">
                   <button
                     onClick={closeAdmission}
-                    className="px-6 py-2.5 rounded-xl bg-[#2563EB] text-white text-xs font-bold shadow-md hover:bg-blue-700 transition"
+                    className="px-6 py-2.5 rounded-xl bg-[#1E40AF] text-white text-xs font-bold shadow-sm hover:bg-blue-700 transition"
                   >
-                    Done & Return to Website
+                    Close
                   </button>
                 </div>
               </div>
@@ -124,7 +108,7 @@ export const AdmissionModal = () => {
               <form onSubmit={handleSubmit} className="space-y-3.5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                       Candidate Full Name *
                     </label>
                     <input
@@ -133,13 +117,13 @@ export const AdmissionModal = () => {
                       placeholder="e.g. Aditi Sharma"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#2563EB] focus:outline-hidden"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#1E40AF] focus:outline-hidden"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                      Mobile Number (WhatsApp) *
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                      Mobile Number *
                     </label>
                     <input
                       type="tel"
@@ -147,14 +131,14 @@ export const AdmissionModal = () => {
                       placeholder="10-digit mobile"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#2563EB] focus:outline-hidden"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#1E40AF] focus:outline-hidden"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                       Email Address *
                     </label>
                     <input
@@ -163,18 +147,18 @@ export const AdmissionModal = () => {
                       placeholder="aditi@example.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#2563EB] focus:outline-hidden"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#1E40AF] focus:outline-hidden"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                       Admission Test Category *
                     </label>
                     <select
                       value={formData.category}
                       onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#2563EB] focus:outline-hidden font-medium"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#1E40AF] focus:outline-hidden"
                     >
                       <option value="CUET-UG">CUET-UG 2026</option>
                       <option value="LFAT-Law">LFAT 5-Year Law (B.A. LL.B.)</option>
@@ -185,13 +169,13 @@ export const AdmissionModal = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Desired Program of Study *
                   </label>
                   <select
                     value={formData.course}
                     onChange={(e) => setFormData({ ...formData, course: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#2563EB] focus:outline-hidden font-medium"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#1E40AF] focus:outline-hidden"
                   >
                     <option value="B.A. (Bachelor of Arts)">B.A. (Bachelor of Arts) - 2400 Seats</option>
                     <option value="B.Sc. (Maths/Bio/Stats)">B.Sc. (Maths/Bio/Stats) - 450 Seats</option>
@@ -205,74 +189,57 @@ export const AdmissionModal = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Inquiry Message / CUET Score (Optional)
                   </label>
                   <textarea
                     rows={2}
-                    placeholder="Enter CUET NTA score, 10+2 percentage, or query..."
+                    placeholder="Enter query or details..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#2563EB] focus:outline-hidden font-medium"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#1E40AF] focus:outline-hidden"
                   ></textarea>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-2xl bg-gradient-to-r from-[#FF6B00] via-[#EA580C] to-[#BE123C] text-white font-extrabold text-xs shadow-lg hover:shadow-xl hover:brightness-110 transition flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3 rounded-2xl bg-[#1E40AF] hover:bg-[#1D4ED8] text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Send size={15} />
-                  <span>Submit Admission Inquiry</span>
+                  <span>Submit Inquiry</span>
                 </button>
               </form>
             ) : (
-              <div className="space-y-4 py-2">
-                <div className="p-4 rounded-2xl bg-blue-50 dark:bg-slate-800 border border-blue-200 dark:border-slate-700 flex items-center justify-between">
+              <div className="space-y-3 py-2">
+                <div className="p-4 rounded-2xl bg-blue-50 dark:bg-slate-800 border border-blue-100 dark:border-slate-700 flex items-center justify-between">
                   <div>
                     <h4 className="text-sm font-bold font-serif text-slate-900 dark:text-white">
                       General Prospectus 2026-27
                     </h4>
                     <p className="text-xs text-slate-500">
-                      Complete fee matrix, subject codes, code of conduct & seats.
+                      Fee matrix, subject combinations & admission guidelines.
                     </p>
                   </div>
                   <button
                     onClick={handleDownloadProspectus}
-                    className="px-4 py-2 rounded-xl bg-[#2563EB] text-white text-xs font-bold shadow hover:bg-blue-700 transition flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl bg-[#1E40AF] text-white text-xs font-bold hover:bg-blue-700 transition flex items-center gap-1.5"
                   >
                     <Download size={14} /> PDF
                   </button>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-orange-50 dark:bg-slate-800 border border-orange-200 dark:border-slate-700 flex items-center justify-between">
+                <div className="p-4 rounded-2xl bg-blue-50 dark:bg-slate-800 border border-blue-100 dark:border-slate-700 flex items-center justify-between">
                   <div>
                     <h4 className="text-sm font-bold font-serif text-slate-900 dark:text-white">
                       Faculty of Law Brochure
                     </h4>
                     <p className="text-xs text-slate-500">
-                      B.A. LL.B. Bar Council curriculum, moot courts, legal clinic.
+                      B.A. LL.B. syllabus, moot court and legal clinic.
                     </p>
                   </div>
                   <button
                     onClick={handleDownloadProspectus}
-                    className="px-4 py-2 rounded-xl bg-[#FF6B00] text-white text-xs font-bold shadow hover:bg-orange-700 transition flex items-center gap-1.5"
-                  >
-                    <Download size={14} /> PDF
-                  </button>
-                </div>
-
-                <div className="p-4 rounded-2xl bg-rose-50 dark:bg-slate-800 border border-rose-200 dark:border-slate-700 flex items-center justify-between">
-                  <div>
-                    <h4 className="text-sm font-bold font-serif text-slate-900 dark:text-white">
-                      Ph.D. CRET Research Guidelines
-                    </h4>
-                    <p className="text-xs text-slate-500">
-                      Doctoral centers, supervisor allotment & fellowship guidelines.
-                    </p>
-                  </div>
-                  <button
-                    onClick={handleDownloadProspectus}
-                    className="px-4 py-2 rounded-xl bg-[#BE123C] text-white text-xs font-bold shadow hover:bg-rose-700 transition flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl bg-[#1E40AF] text-white text-xs font-bold hover:bg-blue-700 transition flex items-center gap-1.5"
                   >
                     <Download size={14} /> PDF
                   </button>
