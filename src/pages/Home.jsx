@@ -5,17 +5,20 @@ import {
   ArrowRight, Sparkles, Building2, ShieldCheck, 
   Landmark, Trophy, ChevronRight, ChevronLeft, Calendar, 
   CheckCircle, FileText, Download, ExternalLink,
-  Search, BookCheck, Clock, Image as ImageIcon
+  Search, BookCheck, Clock, Image as ImageIcon, ZoomIn, 
+  Layers, Eye, Camera
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { collegeInfo, statistics, timelineEvents, visionMission, faculties, quickNotices } from '../data/collegeData';
 import { useModals } from '../context/ModalContext';
 
 export const Home = () => {
-  const { openAdmission, openDepartment } = useModals();
+  const { openAdmission, openDepartment, openLightbox } = useModals();
 
   // Hero Carousel State
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [galleryCategory, setGalleryCategory] = useState('All');
+  const [homeLightboxImage, setHomeLightboxImage] = useState(null);
 
   const heroSlides = [
     {
@@ -91,6 +94,83 @@ export const Home = () => {
   };
 
   const slide = heroSlides[currentSlide];
+
+  // Homepage Image Sections Data
+  const campusFeaturedImages = [
+    {
+      id: 1,
+      title: "Main Administrative & Academic Building",
+      category: "Academic",
+      image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1000&q=80",
+      desc: "Historic foundation block established in 1970 with green lawns and council chambers."
+    },
+    {
+      id: 2,
+      title: "Central Reference Library & E-Reading Hall",
+      category: "Library",
+      image: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1000&q=80",
+      desc: "Fully automated OPAC library housing 78,000+ titles, thesis repositories and e-journals."
+    },
+    {
+      id: 3,
+      title: "Championship Turf Cricket Pavilion",
+      category: "Sports",
+      image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80",
+      desc: "Standard turf pitch and sports pavilion for University of Allahabad cricket leagues."
+    },
+    {
+      id: 4,
+      title: "Synthetic Basketball & Tennis Courts",
+      category: "Sports",
+      image: "https://images.unsplash.com/photo-1505666287802-931dc83948e9?auto=format&fit=crop&w=1000&q=80",
+      desc: "All-weather acrylic synthetic court with LED floodlights for night tournaments."
+    },
+    {
+      id: 5,
+      title: "Smart Hybrid Classrooms & Lecture Halls",
+      category: "Academic",
+      image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=80",
+      desc: "Digital smart boards with lecture capture capability for NEP 2020 blended learning."
+    },
+    {
+      id: 6,
+      title: "Advanced Computing & Science Research Labs",
+      category: "Research",
+      image: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1000&q=80",
+      desc: "High-speed networked computing nodes, instrumentation and science simulation suites."
+    }
+  ];
+
+  const recentEventGlimpses = [
+    {
+      title: "Annual Convocation & Degree Distribution",
+      date: "Academic Session 2025-26",
+      src: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1000&q=80",
+      tag: "Convocation"
+    },
+    {
+      title: "National Conference on Gandhian Philosophy & Society",
+      date: "Auditorium Hall",
+      src: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1000&q=80",
+      tag: "National Seminar"
+    },
+    {
+      title: "Tarang Inter-College Annual Cultural Fest",
+      date: "Main Amphitheatre",
+      src: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=80",
+      tag: "Cultural Fest"
+    },
+    {
+      title: "Moot Court Competition - Faculty of Law",
+      date: "Legal Trial Hall",
+      src: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1000&q=80",
+      tag: "Law Moot"
+    }
+  ];
+
+  const filteredFeatured = galleryCategory === 'All'
+    ? campusFeaturedImages
+    : campusFeaturedImages.filter(img => img.category === galleryCategory);
 
   return (
     <div className="bg-[#F8FAFC] dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 transition-colors duration-200">
@@ -187,7 +267,7 @@ export const Home = () => {
 
         </div>
 
-        {/* Carousel Prev / Next Arrow Controls */}
+        {/* Carousel Prev / Next Controls */}
         <button
           onClick={handlePrevSlide}
           className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-black/40 hover:bg-blue-600/80 text-white backdrop-blur-sm transition cursor-pointer border border-white/20"
@@ -243,86 +323,153 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* 3. CLEAN BLUE QUICK ACTIONS STRIP */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          
-          <div 
-            onClick={openAdmission}
-            className="p-5 rounded-2xl bg-white dark:bg-[#0F274A] border border-blue-100 dark:border-blue-900/60 shadow-sm hover:shadow-md hover:border-blue-400 cursor-pointer transition group"
-          >
-            <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950 text-[#1E40AF] dark:text-blue-300 flex items-center justify-center mb-3 group-hover:scale-105 transition">
-              <Sparkles size={20} />
+      {/* 3. NEW IMAGE SECTION 1: CAMPUS INFRASTRUCTURE & LIFE SHOWCASE */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E40AF] dark:text-blue-400 uppercase tracking-wider mb-1">
+              <Camera size={14} className="text-[#2563EB]" /> Visual Campus Tour
             </div>
-            <h3 className="text-base font-bold font-serif text-slate-900 dark:text-white">
-              Admissions 2026-27
-            </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
-              CUET-UG, LFAT Law, PGAT and Ph.D. CRET entrance guidelines.
+            <h2 className="text-2xl sm:text-3xl font-bold font-serif text-slate-900 dark:text-white">
+              Campus Infrastructure & Highlights
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Explore our historic heritage structures, modern research laboratories, central library, and championship athletic facilities.
             </p>
-            <div className="mt-3 text-xs font-bold text-[#2563EB] flex items-center gap-1">
-              Apply / Inquire Online <ArrowRight size={13} />
-            </div>
           </div>
 
-          <Link 
-            to="/students#exams"
-            className="p-5 rounded-2xl bg-white dark:bg-[#0F274A] border border-blue-100 dark:border-blue-900/60 shadow-sm hover:shadow-md hover:border-blue-400 transition group"
-          >
-            <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950 text-[#1E40AF] dark:text-blue-300 flex items-center justify-center mb-3 group-hover:scale-105 transition">
-              <FileText size={20} />
-            </div>
-            <h3 className="text-base font-bold font-serif text-slate-900 dark:text-white">
-              Exam Hall & Results
-            </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
-              Download admit cards, semester exam schedules, and marksheets.
-            </p>
-            <div className="mt-3 text-xs font-bold text-[#2563EB] flex items-center gap-1">
-              Student Examination Desk <ArrowRight size={13} />
-            </div>
-          </Link>
+          {/* Filter Pills */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar flex-shrink-0">
+            {['All', 'Academic', 'Library', 'Sports', 'Research'].map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setGalleryCategory(cat)}
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                  galleryCategory === cat
+                    ? 'bg-[#1E40AF] text-white shadow-xs'
+                    : 'bg-blue-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-blue-100'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+            <Link
+              to="/gallery"
+              className="px-3.5 py-1.5 rounded-xl text-xs font-bold text-[#1E40AF] dark:text-blue-300 bg-blue-100/70 dark:bg-blue-900/40 hover:bg-blue-200 transition flex items-center gap-1"
+            >
+              <span>View All</span>
+              <ArrowRight size={12} />
+            </Link>
+          </div>
+        </div>
 
-          <Link 
-            to="/campus#library"
-            className="p-5 rounded-2xl bg-white dark:bg-[#0F274A] border border-blue-100 dark:border-blue-900/60 shadow-sm hover:shadow-md hover:border-blue-400 transition group"
-          >
-            <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950 text-[#1E40AF] dark:text-blue-300 flex items-center justify-center mb-3 group-hover:scale-105 transition">
-              <BookCheck size={20} />
-            </div>
-            <h3 className="text-base font-bold font-serif text-slate-900 dark:text-white">
-              Central Library OPAC
-            </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
-              Access 78,000+ volumes, DELNET, JSTOR and Shodhganga e-theses.
-            </p>
-            <div className="mt-3 text-xs font-bold text-[#2563EB] flex items-center gap-1">
-              Digital E-Library <ArrowRight size={13} />
-            </div>
-          </Link>
+        {/* 6-Card Image Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredFeatured.map((item) => (
+            <div
+              key={item.id}
+              onClick={() => openLightbox({ title: item.title, category: item.category, image: item.image, description: item.desc })}
+              className="group relative bg-white dark:bg-[#0F274A] rounded-2xl overflow-hidden border border-blue-100 dark:border-blue-900/60 shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between"
+            >
+              {/* Image with Zoom Overlay */}
+              <div className="aspect-16/10 overflow-hidden bg-slate-100 dark:bg-slate-800 relative">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-blue-950/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <div className="p-2.5 rounded-full bg-white/90 text-[#1E40AF] shadow-md transform scale-80 group-hover:scale-100 transition-transform">
+                    <ZoomIn size={18} />
+                  </div>
+                </div>
+                <span className="absolute top-2.5 right-2.5 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-[10px] font-bold text-[#1E40AF] dark:text-blue-300 px-2 py-0.5 rounded-md border border-blue-200 dark:border-blue-800">
+                  {item.category}
+                </span>
+              </div>
 
-          <Link 
-            to="/gallery"
-            className="p-5 rounded-2xl bg-white dark:bg-[#0F274A] border border-blue-100 dark:border-blue-900/60 shadow-sm hover:shadow-md hover:border-blue-400 transition group"
-          >
-            <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950 text-[#1E40AF] dark:text-blue-300 flex items-center justify-center mb-3 group-hover:scale-105 transition">
-              <ImageIcon size={20} />
+              {/* Caption */}
+              <div className="p-4">
+                <h3 className="text-sm font-bold font-serif text-slate-900 dark:text-white group-hover:text-[#1E40AF] dark:group-hover:text-blue-300 transition line-clamp-1">
+                  {item.title}
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                  {item.desc}
+                </p>
+                <div className="mt-3 pt-2 border-t border-blue-50 dark:border-blue-900/40 flex items-center justify-between text-[11px] font-semibold text-[#2563EB]">
+                  <span className="flex items-center gap-1">
+                    <Eye size={12} /> View Details
+                  </span>
+                  <span>ISDC Campus →</span>
+                </div>
+              </div>
             </div>
-            <h3 className="text-base font-bold font-serif text-slate-900 dark:text-white">
-              Campus Photo Gallery
-            </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
-              Visual glimpses of campus life, sports tournaments, labs & events.
-            </p>
-            <div className="mt-3 text-xs font-bold text-[#2563EB] flex items-center gap-1">
-              View All Photographs <ArrowRight size={13} />
+          ))}
+        </div>
+      </section>
+
+      {/* 4. NEW IMAGE SECTION 2: GLIMPSES OF ISDC (ACADEMIC EVENTS, CONVOCATION & SPORTS) */}
+      <section className="bg-gradient-to-b from-[#F0F7FF] to-white dark:from-[#0A192F] dark:to-[#0B1120] py-16 border-y border-blue-100 dark:border-blue-900/40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <span className="text-xs font-bold text-[#1E40AF] dark:text-blue-400 uppercase tracking-wider">
+                Photo Archive
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold font-serif text-slate-900 dark:text-white mt-1">
+                Glimpses of ISDC & Academic Life
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+                Snapshots from annual convocations, national symposia, youth cultural fests, and student achievements.
+              </p>
             </div>
-          </Link>
+
+            <Link
+              to="/gallery"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1E40AF] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-xs transition"
+            >
+              <ImageIcon size={14} />
+              <span>Explore Complete Gallery</span>
+            </Link>
+          </div>
+
+          {/* 4 Featured Event Cards with High-Res Photos */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {recentEventGlimpses.map((evt, idx) => (
+              <div
+                key={idx}
+                onClick={() => openLightbox({ title: evt.title, category: evt.tag, image: evt.src, description: `${evt.title} held at ${evt.date}.` })}
+                className="group bg-white dark:bg-[#0F274A] rounded-2xl overflow-hidden border border-blue-100 dark:border-blue-900/60 shadow-xs hover:shadow-lg transition cursor-pointer"
+              >
+                <div className="aspect-4/3 overflow-hidden bg-slate-100 dark:bg-slate-800 relative">
+                  <img
+                    src={evt.src}
+                    alt={evt.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition"></div>
+                  <span className="absolute bottom-2 left-2 bg-[#1E40AF]/90 text-white text-[10px] font-bold px-2 py-0.5 rounded backdrop-blur-xs">
+                    {evt.tag}
+                  </span>
+                </div>
+
+                <div className="p-3.5">
+                  <div className="text-[11px] text-slate-400 font-medium">{evt.date}</div>
+                  <h4 className="text-xs font-bold text-slate-900 dark:text-white mt-1 group-hover:text-[#1E40AF] dark:group-hover:text-blue-300 transition line-clamp-2">
+                    {evt.title}
+                  </h4>
+                </div>
+              </div>
+            ))}
+          </div>
 
         </div>
       </section>
 
-      {/* 4. ABOUT THE INSTITUTION & TIMELINE */}
+      {/* 5. ABOUT THE INSTITUTION & TIMELINE */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
@@ -422,7 +569,7 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* 5. VISION & MISSION IN CLEAN BLUE */}
+      {/* 6. VISION & MISSION */}
       <section id="vision" className="bg-[#F0F7FF] dark:bg-[#0A192F] py-16 border-y border-blue-100 dark:border-blue-900/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
@@ -469,7 +616,7 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* 6. PRINCIPAL'S DESK */}
+      {/* 7. PRINCIPAL'S DESK */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="bg-white dark:bg-[#0F274A] rounded-2xl border border-blue-100 dark:border-blue-900/60 p-8 sm:p-12 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -532,7 +679,7 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* 7. ACADEMIC FACULTIES */}
+      {/* 8. ACADEMIC FACULTIES */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
@@ -614,7 +761,7 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* 8. ADMISSIONS CTA (CLEAN BLUE) */}
+      {/* 9. ADMISSIONS CTA */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="bg-[#1E40AF] rounded-3xl p-8 sm:p-12 text-white text-center shadow-lg relative overflow-hidden">
           <div className="max-w-3xl mx-auto space-y-4">
